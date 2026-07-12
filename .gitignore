@@ -1,0 +1,10 @@
+dist/
+**/node_modules/
+*.log
+.DS_Store
+__pycache__/
+*.pyc
+.disk-guard.yaml
+test/preview.html
+**/.agent-url.json
+agent/*.run.log

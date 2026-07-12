@@ -1,0 +1,30 @@
+[Unit]
+Description=Ulanzi Edge Hits Monitor agent (HTTP hits by status from a JSON access log)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# The agent only READS the access log. Run it as a user that can read the log
+# file (e.g. root, or the web-server user). Adjust as appropriate for your host.
+User=root
+
+# --- configuration (all optional; these are the defaults) --------------------
+# Bind to a LAN/tailnet IP so Ulanzi Studio (on another machine) can reach it.
+Environment=EHITS_BIND=127.0.0.1
+Environment=EHITS_PORT=9891
+Environment=EHITS_LOG=/var/log/caddy/access.json
+Environment=EHITS_MAX_WINDOW=3600
+Environment=EHITS_DEFAULT_WINDOW=300
+Environment=EHITS_INTERNET_ONLY=1
+# Optional shared secret (then set the same in the plugin's Agent address as
+# ?token=...):  Environment=EHITS_TOKEN=change-me
+
+ExecStart=/usr/bin/python3 /opt/edge-hits/edge-hits-agent.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

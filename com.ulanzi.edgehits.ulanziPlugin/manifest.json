@@ -1,0 +1,49 @@
+{
+  "Author": "Miroslav Babitski",
+  "Name": "Edge Hits Monitor",
+  "Description": "Live HTTP hits reaching your edge (reverse proxy / web server) from the internet, drawn on one deck key: requests per minute plus a 2xx/3xx/4xx/5xx status breakdown over a window you choose. Data comes from a small edge-hits-agent that tails a JSON access log (Caddy, or any JSON-lines log).",
+  "Icon": "assets/icons/pluginIcon.png",
+  "Version": "1.0.0",
+  "Category": "Edge Hits Monitor",
+  "CategoryIcon": "assets/icons/categoryIcon.png",
+  "CodePath": "plugin/app.js",
+  "Type": "JavaScript",
+  "Inspect": "--inspect=127.0.0.1:9236",
+  "PrivateAPI": true,
+  "UUID": "com.ulanzi.ulanzistudio.edgehits",
+  "Actions": [
+    {
+      "Name": "Edge Hits Tile",
+      "Icon": "assets/icons/monitor.png",
+      "PropertyInspectorPath": "property-inspector/inspector.html",
+      "state": 0,
+      "States": [
+        {
+          "Name": "Tile",
+          "Image": "assets/icons/monitor.png"
+        }
+      ],
+      "Tooltip": "HTTP hits to your edge from the internet, by status class, over a chosen window",
+      "UUID": "com.ulanzi.ulanzistudio.edgehits.tile",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "Devices": []
+    }
+  ],
+  "OS": [
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    },
+    {
+      "Platform": "mac",
+      "MinimumVersion": "10.13"
+    }
+  ],
+  "Software": {
+    "MinVersion": "2.1.4"
+  }
+}

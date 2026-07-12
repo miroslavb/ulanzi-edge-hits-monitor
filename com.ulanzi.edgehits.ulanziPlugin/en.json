@@ -1,0 +1,26 @@
+{
+  "Name": "Edge Hits Monitor",
+  "Description": "Live HTTP hits to your edge from the internet, by status class, on one deck key.",
+  "Actions": [
+    { "Name": "Edge Hits Tile", "Tooltip": "HTTP hits to your edge from the internet, by status class, over a chosen window" }
+  ],
+  "Localization": {
+    "Window": "Window",
+    "1 min": "1 min",
+    "5 min": "5 min",
+    "15 min": "15 min",
+    "30 min": "30 min",
+    "1 hour": "1 hour",
+    "Theme": "Theme",
+    "Dark": "Dark",
+    "Light": "Light",
+    "Refresh": "Refresh",
+    "2 sec": "2 sec",
+    "3 sec": "3 sec",
+    "5 sec": "5 sec",
+    "10 sec": "10 sec",
+    "Agent": "Agent",
+    "Agent address": "Agent address",
+    "TileHint": "Shows HTTP hits reaching your edge from the internet, split by status class (2xx green / 3xx blue / 4xx amber / 5xx red) over the chosen Window. The big number is requests per minute. Point Agent address at the edge-hits-agent running on your edge host, e.g. http://100.x.y.z:9891 over Tailscale."
+  }
+}
