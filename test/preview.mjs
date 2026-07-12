@@ -52,8 +52,15 @@ check(normalizeAgentUrl('http://h:9891/') === 'http://h:9891/edge', 'normalize t
   });
   const sd = decode(synth);
   check(sd.includes('5 MIN'), 'synthetic tile shows window label');
-  check(sd.includes('8.4') && sd.includes('req/min'), 'synthetic tile shows rate/min (decimal under 10)');
+  check(sd.includes('8.4') && sd.includes('req/min'), 'rate metric shows rate/min (decimal under 10)');
   check(sd.includes('#3fb950') && sd.includes('#e2504a'), 'synthetic tile draws 2xx + 5xx segments');
+  // metric toggle: total shows hit count + "hits", not the rate
+  const totalTile = decode(tileDataUri({
+    data: { total: 4820, rate_per_min: 964, classes: { '2xx': 4200, '3xx': 120, '4xx': 400, '5xx': 100 }, newest_age_s: 2, window_s: 300 },
+    theme: 'dark', window: 300, metric: 'total', offline: false,
+  }));
+  check(totalTile.includes('4.8k') && totalTile.includes('hits'), 'total metric shows compact hit count + "hits"');
+  check(!totalTile.includes('req/min'), 'total metric hides req/min caption');
 }
 
 // --- live agent --------------------------------------------------------------

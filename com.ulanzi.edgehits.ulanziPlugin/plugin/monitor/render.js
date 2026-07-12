@@ -114,6 +114,7 @@ function legend(t, classes) {
  *   theme    'dark' | 'light'
  *   offline  agent unreachable (red dot + "edge off")
  *   window   window seconds (for the header label)
+ *   metric   'rate' (req/min, default) | 'total' (hits in window)
  */
 export function tileDataUri(o) {
   const t = THEMES[o.theme] || THEMES.dark;
@@ -134,12 +135,14 @@ export function tileDataUri(o) {
   const classes = d.classes || {};
   const total = Number(d.total) || 0;
 
-  // Headline: request rate per minute.
-  const rate = fmtRate(d.rate_per_min);
-  const rateFs = rate.length > 5 ? 24 : 30;
+  // Headline: request rate per minute, OR total hits in the window (metric toggle).
+  const showTotal = o.metric === 'total';
+  const big = showTotal ? compact(total) : fmtRate(d.rate_per_min);
+  const caption = showTotal ? 'hits' : 'req/min';
+  const bigFs = String(big).length > 5 ? 24 : 30;
   const head =
-    `<text x="50" y="43" text-anchor="middle" ${FAM} font-size="${rateFs}" font-weight="800" fill="${t.text}">${esc(rate)}</text>` +
-    `<text x="50" y="56" text-anchor="middle" ${FAM} font-size="10" fill="${t.sub}">req/min</text>`;
+    `<text x="50" y="43" text-anchor="middle" ${FAM} font-size="${bigFs}" font-weight="800" fill="${t.text}">${esc(big)}</text>` +
+    `<text x="50" y="56" text-anchor="middle" ${FAM} font-size="10" fill="${t.sub}">${caption}</text>`;
 
   const bar = stackedBar(t, classes, total, 10, 64, 80, 12);
   const leg = legend(t, classes);

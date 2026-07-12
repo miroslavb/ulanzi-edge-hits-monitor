@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.0.1
+
+- **Headline metric toggle.** The big number can now show either the **rate**
+  (req/min) or the **total hits in the window** — set it in the tile's *Show*
+  setting. (Rate over a longer window averages a recent burst down, which read as
+  a "bug"; Total is monotonic with window and matches the "hits" intuition.)
+- **Key gestures.** **Tap** the key to cycle the window (1m → 5m → 15m → 30m → 1h);
+  **hold** (≥ 450 ms) to toggle Rate ⇄ Total. Both are persisted back to Studio.
+  Decks that emit only the single `run` event fall back to tap-cycles-window
+  (auto-detected via keydown/keyup, so the two gestures never double-fire).
+
 ## 1.0.0
 
 First release.

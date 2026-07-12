@@ -20,6 +20,7 @@ function agentUrl(v) { return (v && String(v).trim()) || ''; }
 export function readTileSettings(param = {}) {
   return {
     theme: theme(param.theme),
+    metric: param.metric === 'total' ? 'total' : 'rate',   // headline: req/min vs hits-in-window
     agentUrl: agentUrl(param.agentUrl),
     window: clampInt(param.window, 5, 3600, DEFAULT_WINDOW),
     refresh: clampInt(param.refresh, 1000, 60000, DEFAULT_MS),

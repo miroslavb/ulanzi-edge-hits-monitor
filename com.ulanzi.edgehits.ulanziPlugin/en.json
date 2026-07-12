@@ -5,6 +5,9 @@
     { "Name": "Edge Hits Tile", "Tooltip": "HTTP hits to your edge from the internet, by status class, over a chosen window" }
   ],
   "Localization": {
+    "Show": "Show",
+    "Rate": "Rate (req/min)",
+    "Total": "Total (hits in window)",
     "Window": "Window",
     "1 min": "1 min",
     "5 min": "5 min",
@@ -21,6 +24,6 @@
     "10 sec": "10 sec",
     "Agent": "Agent",
     "Agent address": "Agent address",
-    "TileHint": "Shows HTTP hits reaching your edge from the internet, split by status class (2xx green / 3xx blue / 4xx amber / 5xx red) over the chosen Window. The big number is requests per minute. Point Agent address at the edge-hits-agent running on your edge host, e.g. http://100.x.y.z:9891 over Tailscale."
+    "TileHint": "Shows HTTP hits reaching your edge from the internet, split by status class (2xx green / 3xx blue / 4xx amber / 5xx red) over the chosen Window. The big number is the rate (req/min) or total hits in the window — see Show. On the key: tap cycles the window, hold toggles Rate/Total. Point Agent address at the edge-hits-agent running on your edge host, e.g. http://100.x.y.z:9891 over Tailscale."
   }
 }

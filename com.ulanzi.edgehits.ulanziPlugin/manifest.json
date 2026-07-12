@@ -1,9 +1,9 @@
 {
   "Author": "Miroslav Babitski",
   "Name": "Edge Hits Monitor",
-  "Description": "Live HTTP hits reaching your edge (reverse proxy / web server) from the internet, drawn on one deck key: requests per minute plus a 2xx/3xx/4xx/5xx status breakdown over a window you choose. Data comes from a small edge-hits-agent that tails a JSON access log (Caddy, or any JSON-lines log).",
+  "Description": "Live HTTP hits reaching your edge (reverse proxy / web server) from the internet, drawn on one deck key: requests per minute — or total hits — plus a 2xx/3xx/4xx/5xx status breakdown over a window you choose. Tap the key to cycle the window; hold to switch rate/total. Data comes from a small edge-hits-agent that tails a JSON access log (Caddy, or any JSON-lines log).",
   "Icon": "assets/icons/pluginIcon.png",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "Category": "Edge Hits Monitor",
   "CategoryIcon": "assets/icons/categoryIcon.png",
   "CodePath": "plugin/app.js",
@@ -23,7 +23,7 @@
           "Image": "assets/icons/monitor.png"
         }
       ],
-      "Tooltip": "HTTP hits to your edge from the internet, by status class, over a chosen window",
+      "Tooltip": "HTTP hits to your edge from the internet, by status class. Tap = cycle window, hold = rate/total.",
       "UUID": "com.ulanzi.ulanzistudio.edgehits.tile",
       "SupportedInMultiActions": false,
       "DisableAutomaticStates": true,

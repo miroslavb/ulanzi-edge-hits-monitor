@@ -100,8 +100,63 @@ $UD.onClear((jsn) => {
   for (const item of jsn.param) delete tiles[decode(item.context).id];
 });
 
-// Tiles do nothing on press (all config is in settings).
-$UD.onRun(() => {});
+// --- press interactions ------------------------------------------------------
+// Two gestures on the key:
+//   * tap  (short press)      → cycle the WINDOW (1m → 5m → 15m → 30m → 1h → …)
+//   * hold (press ≥ HOLD_MS)  → toggle the headline METRIC (req/min ⇄ hits)
+// Implemented from keydown/keyup timing. Decks that only emit the single `run`
+// event still work: `run` then cycles the window (tap behaviour). We auto-detect
+// which model the deck uses so the two never double-fire.
+const WINDOW_CYCLE = [60, 300, 900, 1800, 3600];
+const HOLD_MS = 450;
+let sawKeyEvents = false;      // deck delivers keydown/keyup → ignore `run`
+const downAt = {};             // actionid -> keydown timestamp
+
+function persistTile(inst) {
+  try {
+    $UD.setSettings({
+      theme: inst.theme, metric: inst.metric, agentUrl: inst.agentUrl,
+      window: inst.window, refresh: inst.refresh,
+    }, inst.context);
+  } catch (e) { /* fail-open: the runtime change already took effect */ }
+}
+
+function cycleWindow(inst) {
+  const i = WINDOW_CYCLE.indexOf(inst.window || DEFAULT_WINDOW);
+  inst.window = WINDOW_CYCLE[(i + 1) % WINDOW_CYCLE.length];
+  persistTile(inst);
+  sampler.sample(windows()).finally(() => paintTile(inst));   // fetch new window, then repaint
+}
+
+function toggleMetric(inst) {
+  inst.metric = inst.metric === 'total' ? 'rate' : 'total';
+  persistTile(inst);
+  paintTile(inst);
+}
+
+$UD.onKeyDown((jsn) => {
+  if (!jsn || !jsn.context) return;
+  sawKeyEvents = true;
+  downAt[decode(jsn.context).id] = Date.now();
+});
+
+$UD.onKeyUp((jsn) => {
+  if (!jsn || !jsn.context) return;
+  sawKeyEvents = true;
+  const { id } = decode(jsn.context);
+  const inst = tiles[id];
+  const held = Date.now() - (downAt[id] || Date.now());
+  delete downAt[id];
+  if (!inst) return;
+  if (held >= HOLD_MS) toggleMetric(inst); else cycleWindow(inst);
+});
+
+$UD.onRun((jsn) => {
+  if (sawKeyEvents) return;              // keydown/keyup model in use → handled there
+  if (!jsn || !jsn.context) return;
+  const inst = tiles[decode(jsn.context).id];
+  if (inst) cycleWindow(inst);           // fallback: tap cycles the window
+});
 
 function recomputeRefresh() {
   const wanted = Object.values(tiles).map((i) => i.refresh || DEFAULT_MS);
@@ -129,6 +184,7 @@ function paintTile(inst) {
   $UD.setBaseDataIcon(inst.context, tileDataUri({
     data: sampler.dataFor(win),
     theme: inst.theme,
+    metric: inst.metric,
     window: win,
     offline: !sampler.ok,
   }), '');

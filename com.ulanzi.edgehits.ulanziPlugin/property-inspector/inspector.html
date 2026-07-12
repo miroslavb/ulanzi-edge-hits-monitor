@@ -22,6 +22,14 @@
     <form id="property-inspector" onsubmit="return false;">
 
       <div class="uspi-item">
+        <div class="uspi-item-label" data-localize="Show">Show</div>
+        <select class="uspi-item-value select" id="metric">
+          <option value="rate" selected data-localize="Rate">Rate (req/min)</option>
+          <option value="total" data-localize="Total">Total (hits in window)</option>
+        </select>
+      </div>
+
+      <div class="uspi-item">
         <div class="uspi-item-label" data-localize="Window">Window</div>
         <select class="uspi-item-value select" id="window">
           <option value="60" data-localize="1 min">1 min</option>
@@ -59,8 +67,10 @@
       <div class="hint" data-localize="TileHint">
         Shows HTTP hits reaching your edge <b>from the internet</b>, split by status class
         (<b>2xx</b> green / <b>3xx</b> blue / <b>4xx</b> amber / <b>5xx</b> red) over the
-        chosen <b>Window</b>. The big number is requests per minute. Point <b>Agent
-        address</b> at the <code>edge-hits-agent</code> running on your edge host.
+        chosen <b>Window</b>. The big number is either the rate (req/min) or the total hits
+        in the window — see <b>Show</b>. On the key: <b>tap</b> cycles the window, <b>hold</b>
+        toggles Rate ⇄ Total. Point <b>Agent address</b> at the <code>edge-hits-agent</code>
+        running on your edge host.
       </div>
 
     </form>
