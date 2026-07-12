@@ -2,7 +2,14 @@
   "Name": "Edge Hits Monitor",
   "Description": "Live HTTP hits to your edge from the internet, by status class, on one deck key.",
   "Actions": [
-    { "Name": "Edge Hits Tile", "Tooltip": "HTTP hits to your edge from the internet, by status class, over a chosen window" }
+    {
+      "Name": "Edge Hits Tile",
+      "Tooltip": "HTTP hits to your edge from the internet, by status class, over a chosen window"
+    },
+    {
+      "Name": "Edge Host Switch",
+      "Tooltip": "Cycle the edge agent that every Edge Hits Tile reads from"
+    }
   ],
   "Localization": {
     "Show": "Show",
@@ -24,6 +31,12 @@
     "10 sec": "10 sec",
     "Agent": "Agent",
     "Agent address": "Agent address",
-    "TileHint": "Shows HTTP hits reaching your edge from the internet, split by status class (2xx green / 3xx blue / 4xx amber / 5xx red) over the chosen Window. The big number is the rate (req/min) or total hits in the window — see Show. On the key: tap cycles the window, hold toggles Rate/Total. Point Agent address at the edge-hits-agent running on your edge host, e.g. http://100.x.y.z:9891 over Tailscale."
+    "TileHint": "Shows HTTP hits reaching your edge from the internet, split by status class (2xx green / 3xx blue / 4xx amber / 5xx red) over the chosen Window. The big number is the rate (req/min) or total hits in the window — see Show. On the key: tap cycles the window, hold toggles Rate/Total. Point Agent address at the edge-hits-agent running on your edge host, e.g. http://100.x.y.z:9891 over Tailscale.",
+    "Edge agents": "Edge agents",
+    "Add host": "+ Add agent",
+    "Search icons": "Search icons",
+    "Close": "Close",
+    "Icon": "Icon",
+    "SwitchHint": "Add one edge-hits-agent address per edge host, e.g. http://100.x.y.z:9891, give each an alias and an icon. Pressing this key cycles the hosts and switches the data source for every Edge Hits Tile on the deck."
   }
 }

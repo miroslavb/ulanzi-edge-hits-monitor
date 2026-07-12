@@ -3,7 +3,7 @@
   "Name": "Edge Hits Monitor",
   "Description": "Live HTTP hits reaching your edge (reverse proxy / web server) from the internet, drawn on one deck key: requests per minute — or total hits — plus a 2xx/3xx/4xx/5xx status breakdown over a window you choose. Tap the key to cycle the window; hold to switch rate/total. Data comes from a small edge-hits-agent that tails a JSON access log (Caddy, or any JSON-lines log).",
   "Icon": "assets/icons/pluginIcon.png",
-  "Version": "1.0.1",
+  "Version": "1.1.0",
   "Category": "Edge Hits Monitor",
   "CategoryIcon": "assets/icons/categoryIcon.png",
   "CodePath": "plugin/app.js",
@@ -25,6 +25,26 @@
       ],
       "Tooltip": "HTTP hits to your edge from the internet, by status class. Tap = cycle window, hold = rate/total.",
       "UUID": "com.ulanzi.ulanzistudio.edgehits.tile",
+      "SupportedInMultiActions": false,
+      "DisableAutomaticStates": true,
+      "Controllers": [
+        "Keypad"
+      ],
+      "Devices": []
+    },
+    {
+      "Name": "Edge Host Switch",
+      "Icon": "assets/icons/monitor.png",
+      "PropertyInspectorPath": "property-inspector/switcher.html",
+      "state": 0,
+      "States": [
+        {
+          "Name": "Switch",
+          "Image": "assets/icons/monitor.png"
+        }
+      ],
+      "Tooltip": "Cycle the edge agent (data source) that every Edge Hits Tile reads from",
+      "UUID": "com.ulanzi.ulanzistudio.edgehits.hostswitch",
       "SupportedInMultiActions": false,
       "DisableAutomaticStates": true,
       "Controllers": [

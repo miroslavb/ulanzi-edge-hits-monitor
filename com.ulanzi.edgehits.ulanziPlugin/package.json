@@ -1,6 +1,6 @@
 {
   "name": "com.ulanzi.edgehits",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "private": true,
   "description": "Ulanzi Deck plugin: live HTTP hits to your edge from the internet, by status class (2xx/3xx/4xx/5xx), over a chosen window.",
   "type": "module",

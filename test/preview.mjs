@@ -4,7 +4,9 @@
 // Usage: EDGE_URL=http://100.x.y.z:9891 node test/preview.mjs
 import { writeFileSync } from 'fs';
 import EdgeSampler, { normalizeAgentUrl } from '../com.ulanzi.edgehits.ulanziPlugin/plugin/monitor/EdgeSampler.js';
-import { tileDataUri, windowLabel, compact } from '../com.ulanzi.edgehits.ulanziPlugin/plugin/monitor/render.js';
+import { tileDataUri, switchTileDataUri, windowLabel, compact } from '../com.ulanzi.edgehits.ulanziPlugin/plugin/monitor/render.js';
+import { readSwitchSettings, buildHostCycle } from '../com.ulanzi.edgehits.ulanziPlugin/plugin/monitor/settings.js';
+import { MDI_LITE } from '../com.ulanzi.edgehits.ulanziPlugin/plugin/monitor/mdi-lite.js';
 
 const AGENT_URL = process.env.EDGE_URL || 'http://127.0.0.1:9891';
 const decode = (uri) => Buffer.from(uri.split(',')[1], 'base64').toString('utf8');
@@ -61,6 +63,27 @@ check(normalizeAgentUrl('http://h:9891/') === 'http://h:9891/edge', 'normalize t
   }));
   check(totalTile.includes('4.8k') && totalTile.includes('hits'), 'total metric shows compact hit count + "hits"');
   check(!totalTile.includes('req/min'), 'total metric hides req/min caption');
+}
+
+// --- host switch (multi-source) ----------------------------------------------
+{
+  const s = readSwitchSettings({
+    hosts: [
+      { alias: 'edge', url: '100.1.2.3:9891', icon: 'server' },
+      { alias: 'cdn', url: 'http://10.0.0.5:9891', icon: '' },   // icon defaults to 'server'
+      { alias: '', url: '' },                                     // blank → dropped
+    ],
+    theme: 'dark', metric: 'total', window: 900,
+  });
+  check(s.hosts.length === 2, `switch keeps only valid hosts (${s.hosts.length})`);
+  check(s.hosts[1].icon === 'server', 'switch host icon defaults to server');
+  check(s.window === 900 && s.metric === 'total', 'switch carries window + metric');
+  const cycle = buildHostCycle(s);
+  check(cycle.length === 2 && cycle[0].url === 'http://100.1.2.3:9891/edge', 'buildHostCycle normalizes urls');
+  const sw = decode(switchTileDataUri({ alias: 'edge', iconPath: MDI_LITE.server, headline: '278', theme: 'dark', index: 0, count: 2, offline: false }));
+  check(sw.includes('edge') && sw.includes('1/2'), 'switch key shows alias + cycle index');
+  const swOff = decode(switchTileDataUri({ alias: 'edge', iconPath: MDI_LITE.server, headline: '', theme: 'dark', index: 0, count: 2, offline: true }));
+  check(swOff.includes('#e2504a'), 'switch key shows red dot when offline');
 }
 
 // --- live agent --------------------------------------------------------------

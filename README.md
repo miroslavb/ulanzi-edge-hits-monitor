@@ -23,8 +23,10 @@ internet ──▶ your edge (Caddy/nginx, JSON access log)
 * **`agent/edge-hits-agent.py`** — stdlib Python; tails a JSON access log, keeps
   a rolling window of `(timestamp, status, client-ip)`, filters to real internet
   clients, and serves one JSON snapshot. See [`agent/README.md`](agent/README.md).
-* **`com.ulanzi.edgehits.ulanziPlugin/`** — the deck plugin. One action, **Edge
-  Hits Tile**, with settings for the **window**, refresh, theme and agent address.
+* **`com.ulanzi.edgehits.ulanziPlugin/`** — the deck plugin. Two actions:
+  * **Edge Hits Tile** — the metric key (window / refresh / theme / metric / agent).
+  * **Edge Host Switch** — an optional cycler key: enter several agents (alias +
+    address + icon) and press to switch the data source every tile reads from.
 
 ## The tile
 
@@ -35,6 +37,15 @@ internet ──▶ your edge (Caddy/nginx, JSON access log)
 * **Legend** — the per-class counts, each coloured by its class.
 * **Corner dot** — red when the agent is unreachable (`edge off`), amber when the
   newest sample is stale (> 90 s old).
+
+### Multiple edges (Host Switch)
+
+Add an **Edge Host Switch** key, list your agents (alias + `http://host:9891` +
+an icon), and press it to cycle which edge the tiles show — the key displays the
+current host's icon, alias and headline. Handy for one deck watching several
+edges. A lone tile without a switch just uses its own Agent address.
+
+![host switch preview](test/montage-switch.png)
 
 ## Quick start
 

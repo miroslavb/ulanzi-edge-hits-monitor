@@ -26,3 +26,22 @@ export function saveAgentUrl(file, url) {
     return true;
   } catch (e) { return false; }
 }
+
+// --- Host Switch state (multi-host) ------------------------------------------
+// Same Studio-restart resilience as the agent URL: persist the switch's host
+// list + selected index so a restart that drops key settings doesn't wipe them.
+// Fail-open: any error just starts from defaults.
+
+export function loadState(file) {
+  try {
+    const j = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return j && typeof j === 'object' ? j : null;
+  } catch (e) { return null; }
+}
+
+export function saveState(file, state) {
+  try {
+    fs.writeFileSync(file, JSON.stringify({ ...state, savedAt: new Date().toISOString() }, null, 1) + '\n');
+    return true;
+  } catch (e) { return false; }
+}

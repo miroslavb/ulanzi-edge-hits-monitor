@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,minimal-ui,viewport-fit=cover" />
+  <title>Edge Host Switch</title>
+  <link rel="stylesheet" href="../libs/css/uspi.css">
+  <style>
+    .uspi-item-label { width: 96px; }
+    .hint { padding: 6px 12px 10px; color: #9aa0a6; font-size: 11px; line-height: 1.5; }
+    .hint b, .hint code { color: #cfcfcf; }
+    #property-inspector input[type="text"] {
+      background: #2b2b2b; color: #e8e8e8; border: 1px solid #6b6b6b;
+      border-radius: 4px; height: 28px; padding: 0 8px; box-sizing: border-box; font-size: 13px;
+    }
+    #property-inspector input[type="text"]::placeholder { color: #7a7f85; }
+    .rowhdr, .hostrow {
+      display: grid; grid-template-columns: 78px minmax(0,1fr) 34px 26px; gap: 6px; padding: 2px 12px;
+      align-items: center;
+    }
+    .rowhdr { color: #9aa0a6; font-size: 10px; text-transform: uppercase; padding-bottom: 0; }
+    .hostrow input { min-width: 0; width: 100%; }
+    .iconbtn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 28px; border: 1px solid #6b6b6b; border-radius: 4px; background: #2b2b2b;
+      color: #e8e8e8; cursor: pointer; padding: 0 8px;
+    }
+    .iconbtn svg { width: 18px; height: 18px; fill: #e8e8e8; flex: none; }
+    .hostrow .iconbtn { width: 100%; padding: 0; }
+    .h-del {
+      height: 28px; width: 26px; border: 1px solid #6b6b6b; border-radius: 4px;
+      background: #2b2b2b; color: #e2504a; cursor: pointer; font-size: 14px; line-height: 1; padding: 0;
+    }
+    #addhost { margin: 6px 12px; }
+    #iconpanel { margin: 4px 12px 10px; border: 1px solid #555; border-radius: 8px; background: #1f1f1f; padding: 8px; }
+    #iconpanel.hidden { display: none; }
+    .iconpanel-hd { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+    #iconpanel-title { color: #cfcfcf; font-size: 12px; }
+    #iconsearch {
+      flex: 1; min-width: 0; height: 30px; background: #2b2b2b; border: 1px solid #6b6b6b;
+      border-radius: 4px; color: #e8e8e8; padding: 0 8px; box-sizing: border-box;
+    }
+    #iconclose { height: 28px; border: 1px solid #6b6b6b; border-radius: 4px; background: #2b2b2b; color: #e8e8e8; cursor: pointer; padding: 0 10px; }
+    .icongrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; max-height: 240px; overflow-y: auto; }
+    .icongrid .ic { display: flex; align-items: center; justify-content: center; height: 40px; border: 1px solid #3a3a3a; border-radius: 4px; background: #2b2b2b; cursor: pointer; }
+    .icongrid .ic:hover { border-color: #17a2d6; }
+    .icongrid .ic svg { width: 22px; height: 22px; fill: #e8e8e8; }
+    .icongrid .ic.sel { border-color: #17a2d6; background: #14323d; }
+  </style>
+</head>
+<body>
+  <div class="uspi-wrapper hidden">
+    <form id="property-inspector" onsubmit="return false;">
+
+      <div class="uspi-heading" data-localize="Edge agents">Edge agents</div>
+      <div class="rowhdr"><span data-localize="Alias">Alias</span><span data-localize="Agent address">Agent address</span><span data-localize="Icon">Icon</span><span></span></div>
+      <div id="hostlist"></div>
+      <button type="button" class="uspi-item-value" id="addhost" data-localize="Add host">+ Add agent</button>
+
+      <div id="iconpanel" class="hidden">
+        <div class="iconpanel-hd">
+          <input id="iconsearch" type="text" placeholder="Search icons…" data-localize="Search icons">
+          <button type="button" id="iconclose" data-localize="Close">Close</button>
+        </div>
+        <div id="iconpanel-title"></div>
+        <div id="icongrid" class="icongrid"></div>
+      </div>
+
+      <div class="uspi-heading" data-localize="Display">Display</div>
+      <div class="uspi-item">
+        <div class="uspi-item-label" data-localize="Show">Show</div>
+        <select class="uspi-item-value select" id="metric">
+          <option value="rate" selected data-localize="Rate">Rate (req/min)</option>
+          <option value="total" data-localize="Total">Total (hits in window)</option>
+        </select>
+      </div>
+      <div class="uspi-item">
+        <div class="uspi-item-label" data-localize="Window">Window</div>
+        <select class="uspi-item-value select" id="window">
+          <option value="60" data-localize="1 min">1 min</option>
+          <option value="300" selected data-localize="5 min">5 min</option>
+          <option value="900" data-localize="15 min">15 min</option>
+          <option value="1800" data-localize="30 min">30 min</option>
+          <option value="3600" data-localize="1 hour">1 hour</option>
+        </select>
+      </div>
+      <div class="uspi-item">
+        <div class="uspi-item-label" data-localize="Theme">Theme</div>
+        <select class="uspi-item-value select" id="theme">
+          <option value="dark" selected data-localize="Dark">Dark</option>
+          <option value="light" data-localize="Light">Light</option>
+        </select>
+      </div>
+
+      <div class="hint" data-localize="SwitchHint">
+        Add one <b>edge-hits-agent</b> address per edge host, e.g.
+        <code>http://100.x.y.z:9891</code>, give each an alias and an icon. Pressing this
+        key cycles the hosts and switches the data source for every <b>Edge Hits Tile</b>
+        on the deck. The key shows the current host's icon, alias and headline value.
+      </div>
+
+    </form>
+  </div>
+
+  <script src="../libs/js/constants.js"></script>
+  <script src="../libs/js/eventEmitter.js"></script>
+  <script src="../libs/js/timers.js"></script>
+  <script src="../libs/js/utils.js"></script>
+  <script src="../libs/js/ulanziApi.js"></script>
+  <script src="./mdi-lite.js"></script>
+  <script src="./switcher.js"></script>
+</body>
+</html>

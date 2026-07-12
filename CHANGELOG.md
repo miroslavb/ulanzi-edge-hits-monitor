@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0
+
+- **Edge Host Switch action.** A second key that holds a list of edge agents
+  (**alias + address + icon**, with an inline MDI icon picker). Pressing it
+  cycles the hosts and switches the data source for **every** Edge Hits Tile on
+  the deck — same model as the System Monitor's Host Switch. The key shows the
+  current host's icon, alias, a live headline and a cycle index (`2/3`); a red
+  dot marks an unreachable host. One sampler per host (only the active one is
+  polled); the host list + selection persist across Studio restarts.
+- Host addresses are normalized (canonical `http://host:9891/edge`) so the same
+  agent entered differently maps to one data source.
+- A single tile with no switch still works standalone via its own Agent address.
+
 ## 1.0.1
 
 - **Headline metric toggle.** The big number can now show either the **rate**
